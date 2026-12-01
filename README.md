@@ -65,14 +65,13 @@ An exploratory essay that has not been peer reviewed. It contains no new experim
 | `TESTING.md` | 確認方法と結果 / Verification method and results |
 | `LICENSE` | 本文のライセンス(CC BY-ND 4.0) / License of the text |
 | `tools/check_math.py` | 文中数式（`$…$`）に、Markdown として処理されて壊れる書き方がないかを確かめる(MIT) / Finds inline math that the Markdown converter would break (MIT) |
-| `tools/check_version.py` | 本文の版が `VERSION` と一致するかを確かめる(Identity から写した MIT のツール) / Checks that the essay's version matches `VERSION` (MIT, copied from the Identity) |
-| `.github/workflows/` | 版を上げたときにタグと Release を作る・プルリクエストで版を確かめる(Identity のひな形、MIT) / Tags and releases on version changes, and checks versions on pull requests (Identity templates, MIT) |
+| `.github/workflows/` | 版を上げたときにタグと Release を作る・プルリクエストで版と文中数式を確かめる。版は Identity の共有のワークフローを呼ぶ(Identity のひな形、MIT。Identity 12-7 (19)) / Tags and releases on version changes, and checks versions and inline math on pull requests; versions through the Identity's shared workflows (Identity templates, MIT; Identity 12-7 (19)) |
 
 ## 改版のしかた / How to revise
 
 1. 日本語の本文と付録を改訂し、英語版の章・段落・数式・引用と意味を合わせる。 / Revise the Japanese essay and appendices, and align the English sections, paragraphs, equations, citations, and meaning.
 2. 内容が変わるときは `VERSION` を上げ、`CHANGELOG.md` に節を足し、この README の版の行を直す(Identity 12-7 (10))。 / When the content changes, raise `VERSION`, add a `CHANGELOG.md` section, and update the version line above.
-3. `python tools/check_version.py --stamp <改訂したファイル>` で今回改訂した文書に版を書き込み、`python tools/check_version.py` で確かめる。改訂しない文書のヘッダーには、最後に改訂した版を残す。 / Stamp the revised files with `--stamp` and check with `python tools/check_version.py`.
+3. このリポジトリのフォルダーで `python <5garashi_identity のフォルダー>/tools/check_version.py --stamp <改訂したファイル>` を動かして今回改訂した文書に版を書き込み、`python <5garashi_identity のフォルダー>/tools/check_version.py` で確かめる。道具は写さず、Identity のリポジトリ(5garashi/5garashi-identity)を取得して、使う前に `git pull` する(Identity 12-7 (19))。改訂しない文書のヘッダーには、最後に改訂した版を残す。 / From this folder, stamp the revised files with the Identity's `tools/check_version.py --stamp` and check with the same tool (not copied; get 5garashi/5garashi-identity and `git pull` before use; Identity 12-7 (19)).
 4. main に push すると、`vX.Y.Z` のタグと GitHub の Release が作られる。 / Pushing to main creates the `vX.Y.Z` tag and a GitHub Release.
 
 ## AI 支援の開示 / Disclosure of AI assistance
